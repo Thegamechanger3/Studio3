@@ -10,6 +10,9 @@ permalink: "/en/about.html"
     <link rel="preload" as="image" href="{% getUrl "/assets/images/cabinets.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
     <link rel="preload" as="image" href="{% getUrl "/assets/images/cabinets.jpg" | resize({ width: 482, height: 536 }) | avif %}"/>
     <link rel="stylesheet" href="/assets/css/about.css">
+    <style>
+      @media (min-width:1100px){ .team-grid{grid-template-columns:repeat(4,1fr)} }
+    </style>
 {% endblock %}
 
 {% block body %}
@@ -98,7 +101,7 @@ permalink: "/en/about.html"
       <span class="stat-label">Years of experience</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">3</span>
+      <span class="stat-num">4</span>
       <span class="stat-label">Team members</span>
     </div>
     <div class="stat-item">
@@ -164,6 +167,20 @@ permalink: "/en/about.html"
           <p class="team-bio">Passionate about hairdressing, I love taking on challenges and working on balayage techniques. Hair transformations are what I prefer — seeing the result and the satisfaction of clients is always a real pleasure.</p>
         </div>
       </div>
+      <div class="team-card reveal">
+        <div class="team-card-img-wrap">
+          <img src="/assets/images/Hedi-Studio3-equipe.jpg" alt="Hedi" />
+          <span class="team-card-badge">Barber</span>
+        </div>
+        <div class="team-card-info">
+          <div class="team-name">Hedi</div>
+          <div class="team-langs">
+            <span class="lang-tag">FR</span>
+          </div>
+          <div class="team-line"></div>
+          <p class="team-bio">A passionate barber, I love precise fades, modern cuts and well-shaped beards. My goal: a clean finish and a style that suits you, every single visit.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -216,7 +233,7 @@ permalink: "/en/about.html"
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <div>
           <span class="cta-info-label">Opening hours</span>
-          <span class="cta-info-val">Monday – Friday: 9am – 7pm · Saturday: 8am – 3pm</span>
+          <span class="cta-info-val">Monday – Thursday: 9am – 6pm · Friday: 9am – 7pm · Saturday: 8am – 3pm</span>
         </div>
       </div>
       <div class="cta-info-item">
@@ -286,5 +303,8 @@ document.querySelectorAll('.stats-band').forEach(el => statsObserver.observe(el)
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
+
+{% set popupLang = "en" %}
+{% include "components/hedi-popup.html" %}
 
 {% endblock %}

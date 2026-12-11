@@ -20,6 +20,9 @@ tags: "sitemap"
     {% else %}
         <link rel="stylesheet" href="/assets/css/local.css" />
     {% endif %}
+    <style>
+      @media (min-width:1100px){ .team-grid{grid-template-columns:repeat(4,1fr)} }
+    </style>
 {% endblock %}
 
 {% block body %}
@@ -66,7 +69,7 @@ tags: "sitemap"
     <div class="intro-bar-divider"></div>
     <div class="intro-bar-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <p>Mon–Fri: 9am–7pm &nbsp;·&nbsp; Sat: 8am–3pm</p>
+      <p>Mon–Thu: 9am–6pm &nbsp;·&nbsp; Fri: 9am–7pm &nbsp;·&nbsp; Sat: 8am–3pm</p>
     </div>
     <div class="intro-bar-divider"></div>
   <div class="intro-bar-item">
@@ -105,7 +108,7 @@ tags: "sitemap"
           <span class="stat-label">Satisfied clients</span>
         </div>
         <div>
-          <span class="stat-num">3</span>
+          <span class="stat-num">4</span>
           <span class="stat-label">Team members</span>
         </div>
       </div>
@@ -218,6 +221,17 @@ tags: "sitemap"
           <div class="team-line"></div>
         </div>
       </div>
+      <div class="team-card">
+        <img class="team-card-img" src="/assets/images/Hedi-Studio3-equipe.jpg" alt="Hedi" />
+        <div class="team-img-overlay">Barber</div>
+        <div class="team-card-info">
+          <div class="team-name">Hedi</div>
+          <div class="team-langs">
+            <span class="lang-tag">FR</span>
+          </div>
+          <div class="team-line"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -293,5 +307,8 @@ document.querySelectorAll('.about-stats').forEach(el => aboutStatsObserver.obser
     }
     setInterval(() => setTestimonial((current + 1) % testimonials.length), 5000);
   </script>
+
+{% set popupLang = "en" %}
+{% include "components/hedi-popup.html" %}
 
 {% endblock %}

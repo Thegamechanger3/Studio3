@@ -76,23 +76,29 @@
                 "longitude": 5.98154
               },
               "openingHoursSpecification": [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  "opens": "09:00",
-                  "closes": "19:00"
-                },
-                {
-                  "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": "Saturday",
-                  "opens": "08:00",
-                  "closes": "15:00"
-                }
-              ],
-              "sameAs": [
-                "https://www.instagram.com/studio3_esch/",
-                "https://salonkee.lu/salon/studio-3"
-              ]
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+                "opens": "09:00",
+                "closes": "18:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Friday",
+                "opens": "09:00",
+                "closes": "19:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:00",
+                "closes": "15:00"
+              }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/studio3.lu/",
+              "https://salonkee.lu/salon/studio-3"
+            ]
             }
             </script>
 
@@ -108,11 +114,19 @@
         {% include "sections/footer.html" %}
 <!-- Google Analytics — loads only after cookie consent -->
 <div id="gdpr-banner" style="display:none;">
-  <p>Nous utilisons des cookies pour analyser notre trafic. <a href="/politique-confidentialite">En savoir plus</a>.</p>
-  <div class="gdpr-buttons">
-    <button id="gdpr-accept">Accepter</button>
-    <button id="gdpr-decline">Refuser</button>
-  </div>
+  {% if page.url and page.url.indexOf("/en/") === 0 %}
+    <p>We use cookies to analyse our traffic. <a href="/en/legal.html">Learn more</a>.</p>
+    <div class="gdpr-buttons">
+      <button id="gdpr-accept">Accept</button>
+      <button id="gdpr-decline">Decline</button>
+    </div>
+  {% else %}
+    <p>Nous utilisons des cookies pour analyser notre trafic. <a href="/mentions-legales">En savoir plus</a>.</p>
+    <div class="gdpr-buttons">
+      <button id="gdpr-accept">Accepter</button>
+      <button id="gdpr-decline">Refuser</button>
+    </div>
+  {% endif %}
 </div>
   
   <script>

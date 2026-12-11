@@ -26,6 +26,9 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!-- To ensure proper validation, prevent errors, and encourage developers to check, schema's are an opt-in feature. They're very bespoke and requires some customising  -->
     <!-- Uncomment the code below to enable Structured Data, and test it when you deploy to Netlify - https://developers.google.com/search/docs/appearance/structured-data -->
     <!-- {% include "components/home-schema.html" %} -->
+    <style>
+      @media (min-width:1100px){ .team-grid{grid-template-columns:repeat(4,1fr)} }
+    </style>
 {% endblock %}
 
 {% block body %}
@@ -72,7 +75,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <div class="intro-bar-divider"></div>
     <div class="intro-bar-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <p>Lun–Ven : 9h–19h &nbsp;·&nbsp; Sam : 8h–15h</p>
+      <p>Lun–Jeu : 9h–18h &nbsp;·&nbsp; Ven : 9h–19h &nbsp;·&nbsp; Sam : 8h–15h</p>
     </div>
     <div class="intro-bar-divider"></div>
   <div class="intro-bar-item">
@@ -111,7 +114,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
           <span class="stat-label">Clients satisfaits</span>
         </div>
         <div>
-          <span class="stat-num">3</span>
+          <span class="stat-num">4</span>
           <span class="stat-label">Collaborateurs</span>
         </div>
       </div>
@@ -224,6 +227,17 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
           <div class="team-line"></div>
         </div>
       </div>
+      <div class="team-card">
+        <img class="team-card-img" src="/assets/images/Hedi-Studio3-equipe.jpg" alt="Hedi" />
+        <div class="team-img-overlay">Barbier</div>
+        <div class="team-card-info">
+          <div class="team-name">Hedi</div>
+          <div class="team-langs">
+            <span class="lang-tag">FR</span>
+          </div>
+          <div class="team-line"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -299,5 +313,8 @@ document.querySelectorAll('.about-stats').forEach(el => aboutStatsObserver.obser
     }
     setInterval(() => setTestimonial((current + 1) % testimonials.length), 5000);
   </script>
+
+{% set popupLang = "fr" %}
+{% include "components/hedi-popup.html" %}
 
 {% endblock %}

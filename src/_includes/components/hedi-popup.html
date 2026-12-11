@@ -1,0 +1,103 @@
+{#
+  New team member announcement popup (Hedi).
+  Usage in a page:  {% set popupLang = "fr" %}{% include "components/hedi-popup.html" %}
+  Once closed, it stays hidden for 14 days for that visitor.
+#}
+{% set hediLink = "https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122706" %}
+
+<style>
+  .s3-pop{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(20,16,12,.55);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+  .s3-pop.is-open{opacity:1;visibility:visible}
+  .s3-pop-card{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:720px;
+    background:#f7f3ee;color:#2b2420;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);
+    transform:translateY(18px);transition:transform .35s ease}
+  .s3-pop.is-open .s3-pop-card{transform:none}
+  .s3-pop-img{min-height:100%;background:#d9d2c8}
+  .s3-pop-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+  .s3-pop-body{padding:44px 36px 40px;display:flex;flex-direction:column;justify-content:center}
+  .s3-pop-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a07d5c;margin-bottom:14px}
+  .s3-pop-title{font-family:inherit;font-size:30px;line-height:1.15;margin:0 0 16px;font-weight:400}
+  .s3-pop-title em{font-style:italic;color:#a07d5c}
+  .s3-pop-text{font-size:15px;line-height:1.65;margin:0 0 28px;color:#5a4f47}
+  .s3-pop-btn{align-self:flex-start;display:inline-block;padding:14px 26px;background:#2b2420;color:#f7f3ee;
+    text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:background .25s}
+  .s3-pop-btn:hover{background:#a07d5c}
+  .s3-pop-later{margin-top:14px;align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;
+    font:inherit;font-size:13px;color:#8a7d72;text-decoration:underline}
+  .s3-pop-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;
+    background:rgba(247,243,238,.92);color:#2b2420;font-size:22px;line-height:38px;cursor:pointer;z-index:2}
+  .s3-pop-close:hover{background:#fff}
+  @media (max-width:640px){
+    .s3-pop-card{grid-template-columns:1fr;max-width:400px;max-height:92vh;overflow-y:auto}
+    .s3-pop-img{height:260px}
+    .s3-pop-body{padding:28px 24px 30px}
+    .s3-pop-title{font-size:25px}
+  }
+</style>
+
+<div class="s3-pop" id="s3-hedi-pop" role="dialog" aria-modal="true" aria-labelledby="s3-hedi-title" aria-hidden="true">
+  <div class="s3-pop-card">
+    <button type="button" class="s3-pop-close" data-s3-close aria-label="{% if popupLang == 'en' %}Close{% else %}Fermer{% endif %}">&times;</button>
+    <div class="s3-pop-img">
+      <img src="/assets/images/Hedi-Studio3-original.jpg" alt="Hedi, {% if popupLang == 'en' %}barber at Studio 3{% else %}barbier au Studio 3{% endif %}" loading="lazy" />
+    </div>
+    <div class="s3-pop-body">
+      {% if popupLang == "en" %}
+        <span class="s3-pop-label">New at Studio 3</span>
+        <h2 class="s3-pop-title" id="s3-hedi-title">Welcome <em>Hedi</em>, our new barber</h2>
+        <p class="s3-pop-text">Hedi joins the team! Fades, men's cuts and beard grooming, book your appointment now on Salonkee.</p>
+        <a href="{{ hediLink }}" class="s3-pop-btn" data-s3-book
+           onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Popup Hedi' });">Book with the barber</a>
+        <button type="button" class="s3-pop-later" data-s3-close>Maybe later</button>
+      {% else %}
+        <span class="s3-pop-label">Nouveau au Studio 3</span>
+        <h2 class="s3-pop-title" id="s3-hedi-title">Bienvenue à <em>Hedi</em>, notre nouveau barbier</h2>
+        <p class="s3-pop-text">Hedi rejoint l'équipe ! Dégradés, coupes homme et taille de barbe, réservez dès maintenant sur Salonkee.</p>
+        <a href="{{ hediLink }}" class="s3-pop-btn" data-s3-book
+           onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Popup Hedi' });">Réserver chez le barbier</a>
+        <button type="button" class="s3-pop-later" data-s3-close>Plus tard</button>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pop = document.getElementById('s3-hedi-pop');
+  if (!pop) return;
+  var KEY = 's3-hedi-popup-closed';
+  var DAYS = 14;
+
+  function wasClosedRecently() {
+    try {
+      var t = parseInt(localStorage.getItem(KEY), 10);
+      return t && (Date.now() - t) < DAYS * 864e5;
+    } catch (e) { return false; }
+  }
+  function remember() {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  }
+  function open() {
+    pop.classList.add('is-open');
+    pop.setAttribute('aria-hidden', 'false');
+  }
+  function close() {
+    pop.classList.remove('is-open');
+    pop.setAttribute('aria-hidden', 'true');
+    remember();
+  }
+
+  if (wasClosedRecently()) return;
+  setTimeout(open, 1200);
+
+  pop.addEventListener('click', function (e) {
+    if (e.target === pop || e.target.closest('[data-s3-close]')) close();
+  });
+  var book = pop.querySelector('[data-s3-book]');
+  if (book) book.addEventListener('click', remember);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pop.classList.contains('is-open')) close();
+  });
+})();
+</script>

@@ -313,3 +313,25 @@
       footer { padding: 50px 24px 30px; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
     }
+
+/* Book buttons on the price pages – same style as the nav "Book" button */
+.price-book {
+  display: block;
+  width: fit-content;
+  margin: 12px 0 0 auto;
+  padding: 10px 22px;
+  border: 1px solid var(--warm);
+  border-radius: 0;
+  background: transparent;
+  color: var(--warm);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s;
+}
+.price-book:hover {
+  background: var(--warm);
+  color: var(--dark);
+}

@@ -62,12 +62,13 @@ permalink: "/en/mens-hair.html"
       <div class="price-list">
         <div class="price-row featured">
           <div>
-            <div class="price-service-name">Fade</div>
+            <div class="price-service-name">Fade (skin fade)</div>
             <span class="price-service-sub">Skin fade with clean, precise razor finish</span>
           </div>
           <div class="price-right">
             <span class="price-amount"><span class="currency">€</span>36</span>
-          </div>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122706" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Fade (skin fade)' });">Book</a>
+            </div>
         </div>
         <div class="price-row">
           <div>
@@ -75,8 +76,10 @@ permalink: "/en/mens-hair.html"
             <span class="price-service-sub">Personalized classic cut based on your face shape</span>
           </div>
           <div class="price-right">
-            <span class="price-amount"><span class="currency">€</span>31</span>
-          </div>
+            <span class="price-from">Starting at</span>
+              <span class="price-amount"><span class="currency">€</span>31</span>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122235" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Classic Cut' });">Book</a>
+            </div>
         </div>
         <div class="price-row">
           <div>
@@ -84,8 +87,10 @@ permalink: "/en/mens-hair.html"
             <span class="price-service-sub">Uniform cut, even length throughout the head</span>
           </div>
           <div class="price-right">
-            <span class="price-amount"><span class="currency">€</span>26</span>
-          </div>
+            <span class="price-from">Starting at</span>
+              <span class="price-amount"><span class="currency">€</span>26</span>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122708" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'One Length Cut' });">Book</a>
+            </div>
         </div>
       </div>
     </div>
@@ -109,20 +114,13 @@ permalink: "/en/mens-hair.html"
       <div class="price-list">
         <div class="price-row">
           <div>
-            <div class="price-service-name">Beard Trim</div>
-            <span class="price-service-sub">Beard shaping and precise trimming</span>
+            <div class="price-service-name">Beard</div>
+            <span class="price-service-sub">Precise beard shaping and trimming. Hot towel, line-up and razor finishing available.</span>
           </div>
           <div class="price-right">
-            <span class="price-amount"><span class="currency">€</span>16</span>
-          </div>
-        </div>
-        <div class="price-row">
-          <div>
-            <div class="price-service-name">Beard Trim + Line-up</div>
-            <span class="price-service-sub">Full beard trim with hot towel, line-up and razor finishing</span>
-          </div>
-          <div class="price-right">
-            <span class="price-amount"><span class="currency">€</span>23</span>
+            <span class="price-from">Starting at</span>
+              <span class="price-amount"><span class="currency">€</span>16</span>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122237" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Beard' });">Book</a>
           </div>
         </div>
       </div>
@@ -152,7 +150,8 @@ permalink: "/en/mens-hair.html"
           </div>
           <div class="price-right">
             <span class="price-amount"><span class="currency">€</span>49</span>
-          </div>
+              <a href="https://salonkee.lu/salon/studio-3" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Cut + Full Beard' });">Book</a>
+            </div>
         </div>
       </div>
       <p class="price-note">
@@ -181,16 +180,18 @@ permalink: "/en/mens-hair.html"
           </div>
           <div class="price-right">
             <span class="price-amount"><span class="currency">€</span>20</span>
-          </div>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122705" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Child Cut — 0 to 5 years' });">Book</a>
+            </div>
         </div>
         <div class="price-row">
           <div>
-            <div class="price-service-name">Boy Cut — 6 to 11 years</div>
+            <div class="price-service-name">Boy Cut + Styling — 6 to 11 years</div>
             <span class="price-service-sub">Cut and styling for boys aged 6 to 11</span>
           </div>
           <div class="price-right">
             <span class="price-amount"><span class="currency">€</span>24</span>
-          </div>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122231" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Boy Cut + Styling — 6 to 11 years' });">Book</a>
+            </div>
         </div>
         <div class="price-row">
           <div>
@@ -199,7 +200,8 @@ permalink: "/en/mens-hair.html"
           </div>
           <div class="price-right">
             <span class="price-amount"><span class="currency">€</span>28</span>
-          </div>
+              <a href="https://salonkee.lu/salon/studio-3/widget/checkout?serviceID=122233" class="price-book" onclick="if(window.gtag) gtag('event', 'book_click', { event_label: 'Student Cut — M +12 years' });">Book</a>
+            </div>
         </div>
       </div>
       <p class="price-note">
@@ -259,5 +261,8 @@ permalink: "/en/mens-hair.html"
     });
   }
 </script>
+
+{% set popupLang = "en" %}
+{% include "components/hedi-popup.html" %}
 
 {% endblock %}

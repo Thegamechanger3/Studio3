@@ -10,6 +10,9 @@ permalink: "/a-propos/"
     <link rel="preload" as="image" href="{% getUrl "/assets/images/cabinets.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
     <link rel="preload" as="image" href="{% getUrl "/assets/images/cabinets.jpg" | resize({ width: 482, height: 536 }) | avif %}"/>
     <link rel="stylesheet" href="/assets/css/about.css">
+    <style>
+      @media (min-width:1100px){ .team-grid{grid-template-columns:repeat(4,1fr)} }
+    </style>
 {% endblock %}
 
 {% block body %}
@@ -99,7 +102,7 @@ permalink: "/a-propos/"
       <span class="stat-label">Années d'expérience</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">3</span>
+      <span class="stat-num">4</span>
       <span class="stat-label">Collaborateurs</span>
     </div>
     <div class="stat-item">
@@ -167,6 +170,20 @@ permalink: "/a-propos/"
           </p>
         </div>
       </div>
+      <div class="team-card reveal">
+        <div class="team-card-img-wrap">
+          <img src="/assets/images/Hedi-Studio3-equipe.jpg" alt="Hedi" />
+          <span class="team-card-badge">Barbier</span>
+        </div>
+        <div class="team-card-info">
+          <div class="team-name">Hedi</div>
+          <div class="team-langs">
+            <span class="lang-tag">FR</span>
+          </div>
+          <div class="team-line"></div>
+          <p class="team-bio">Barbier passionné, j’aime les dégradés précis, les coupes modernes et les barbes bien dessinées. Mon objectif : une finition nette et un style qui vous ressemble, à chaque rendez-vous.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -219,7 +236,7 @@ permalink: "/a-propos/"
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <div>
           <span class="cta-info-label">Horaires</span>
-          <span class="cta-info-val">Lundi – Vendredi : 9h – 19h · Samedi : 8h – 15h</span>
+          <span class="cta-info-val">Lundi – Jeudi : 9h – 18h · Vendredi : 9h – 19h · Samedi : 8h – 15h</span>
         </div>
       </div>
       <div class="cta-info-item">
@@ -293,5 +310,8 @@ document.querySelectorAll('.stats-band').forEach(el => statsObserver.observe(el)
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
+
+{% set popupLang = "fr" %}
+{% include "components/hedi-popup.html" %}
 
 {% endblock %}
