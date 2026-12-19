@@ -1,6 +1,6 @@
 ---
 title: Mentions Légales | Studio 3 Coiffeur – Balayage & Coiffures à Esch-sur-Alzette
-description: Découvrez nos réalisations en balayage, coloration, coupes femme et coiffure homme. Studio 3, salon de coiffure au cœur d'Esch-sur-Alzette, Luxembourg.
+description: "Mentions légales de Studio 3 Coiffeur à Esch-sur-Alzette, avec l'éditeur du site, la protection des données personnelles, les cookies et le droit applicable."
 permalink: "/mentions-legales/"
 ---
 
@@ -14,7 +14,7 @@ permalink: "/mentions-legales/"
 
   <!-- PAGE HERO -->
   <div class="page-hero">
-    <div class="page-hero-img"></div>
+    <div class="page-hero-img" style="--hero-img: url('/assets/images/test_home.webp'); background-image: url('/assets/images/test_home.webp'); background-size: cover; background-position: center;"></div>
     <div class="page-hero-overlay"></div>
     <div class="page-hero-content">
       <p class="breadcrumb"><a href="/index">Accueil</a> &nbsp;/&nbsp; Mentions légales</p>
@@ -23,7 +23,7 @@ permalink: "/mentions-legales/"
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="mentions-wrapper">
+  <div class="mentions-wrapper">
 
     <div class="mentions-intro reveal">
       <div class="mentions-intro-left">
@@ -63,7 +63,7 @@ permalink: "/mentions-legales/"
             </div>
             <div class="block-grid-item">
               <span class="label">Téléphone</span>
-              <span class="value"><a href="tel:+352123456789">+352 621 411 909</a></span>
+              <span class="value"><a href="tel:+352621411909">+352 621 411 909</a></span>
             </div>
             <div class="block-grid-item">
               <span class="label">Adresse e-mail</span>
@@ -141,7 +141,7 @@ permalink: "/mentions-legales/"
       </div>
 
     </div>
-  </main>
+  </div>
 
   <!-- CREDIT BAND -->
   <div class="credit-band reveal">
@@ -160,13 +160,15 @@ permalink: "/mentions-legales/"
     </div>
   </div>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
     // Cursor glow
     const glow = document.getElementById('glow');
-    document.addEventListener('mousemove', e => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top  = e.clientY + 'px';
-    });
+    if (glow) {
+      document.addEventListener('mousemove', e => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+      });
+    }
 
     // Scroll reveal
     const observer = new IntersectionObserver(entries => {
@@ -178,12 +180,6 @@ permalink: "/mentions-legales/"
       });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Mobile nav
-    const burger = document.getElementById('burger');
-    const navLinks = document.getElementById('navLinks');
-    burger.addEventListener('click', () => navLinks.classList.toggle('open'));
   </script>
-</body>
 
 {% endblock %}
